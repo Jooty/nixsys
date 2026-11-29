@@ -3,7 +3,7 @@
   STRIP_BAR_HEIGHT = 30;
   FLOATING_BAR_HEIGHT = 40;
   DOCK_HEIGHT = 44;
-  FLOATING_BAR_LENGTH = 1467;
+  FLOATING_BAR_LENGTH = 1498;
   CLOCK_NIXSYS = "dev.nixsys.clock";
   LAPTOP_TRAY_SHOWN = [ "org.kde.plasma.battery" "org.kde.plasma.brightness" ];
   DESKTOP_TRAY_HIDDEN = [ "org.kde.plasma.battery" "org.kde.plasma.brightness" ];
