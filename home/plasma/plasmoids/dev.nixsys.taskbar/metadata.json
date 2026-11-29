@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "nixsys" }],
+        "Category": "Windows and Tasks",
+        "Description": "Icons of the open windows, the active one marked by a line",
+        "Id": "dev.nixsys.taskbar",
+        "License": "MIT",
+        "Name": "nixsys taskbar",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

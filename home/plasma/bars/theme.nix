@@ -4,7 +4,6 @@
   THEME_ID = "ctrldevil-${LOWER_NAME}";
   THEME_DIRS = [ "widgets" "opaque/widgets" "translucent/widgets" "solid/widgets" ];
   EVERY_PREFIX = [ "" "north-" "south-" "west-" "east-" "floating-" ];
-  hairline = "hair";
   panelSvg = {
     A = null;
     B = frame.svg {
@@ -13,12 +12,7 @@
       brackets = false;
       margins = { top = 1; bottom = 3; left = 2; right = 2; };
     };
-    C = frame.svg {
-      prefixes = EVERY_PREFIX;
-      sides = { top = hairline; bottom = hairline; left = hairline; right = hairline; };
-      brackets = true;
-      margins = { top = 4; bottom = 4; left = 6; right = 6; };
-    };
+    C = import ./bracket-frame.nix { prefixes = EVERY_PREFIX; };
   }.${bar};
 in
 if panelSvg == null then null else pkgs.runCommand "nixsys-bar-theme-${LOWER_NAME}" { } ''

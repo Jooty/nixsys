@@ -61,6 +61,8 @@ in {
       ".local/share/color-schemes/CTRLDEVIL.colors".source = "${themeShare}/color-schemes/CTRLDEVIL.colors";
       ".local/share/aurorae/themes/ctrldevil".source = "${themeShare}/aurorae/themes/ctrldevil";
       ".local/share/plasma/desktoptheme/ctrldevil".source = "${themeShare}/plasma/desktoptheme/ctrldevil";
+      ".local/share/plasma/plasmoids/dev.nixsys.clock".source = ./plasmoids/dev.nixsys.clock;
+      ".local/share/plasma/plasmoids/dev.nixsys.taskbar".source = ./plasmoids/dev.nixsys.taskbar;
       ".config/gestalt/desktop.toml".text = ''
         label = "${config.nixsys.label}"
       '';

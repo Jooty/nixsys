@@ -1,9 +1,36 @@
 { lib, bar, laptop }: let
   STATUS_LINE_HEIGHT = 26;
   STRIP_BAR_HEIGHT = 30;
-  FLOATING_BAR_HEIGHT = 34;
+  FLOATING_BAR_HEIGHT = 40;
   DOCK_HEIGHT = 44;
-  FLOATING_BAR_LENGTH = 1100;
+  FLOATING_BAR_LENGTH = 1467;
+  RIGHT_FILLER_LENGTH = 180;
+  TASKBAR = "dev.nixsys.taskbar";
+  CLOCK_NIXSYS = "dev.nixsys.clock";
+  expandingSpacer = { name = SPACER; config.General.expanding = true; };
+  trayVolumeNetworkBell = {
+    systemTray = {
+      icons.scaleToFit = false;
+      items = {
+        shown = [ "org.kde.plasma.volume" "org.kde.plasma.networkmanagement" "org.kde.plasma.notifications" ];
+        hidden = [
+          "org.kde.plasma.devicenotifier"
+          "org.kde.kdeconnect"
+          "org.kde.kscreen"
+          "org.kde.plasma.keyboardlayout"
+          "org.kde.plasma.weather"
+          "org.kde.plasma.bluetooth"
+          "org.kde.plasma.battery"
+          "org.kde.plasma.brightness"
+          "org.kde.plasma.mediacontroller"
+          "org.kde.plasma.clipboard"
+          "org.kde.plasma.keyboardindicator"
+          "org.kde.plasma.manage-inputmethod"
+          "org.kde.plasma.cameraindicator"
+        ];
+      };
+    };
+  };
 
   PINNED_APPS = [
     "applications:kitty.desktop"
@@ -105,7 +132,14 @@
         maxLength = FLOATING_BAR_LENGTH;
         alignment = "center";
         opacity = "opaque";
-        widgets = [ LAUNCHER workspaceSquares openWindowIcons READOUT tray CLOCK ];
+        widgets = [
+          TASKBAR
+          expandingSpacer
+          CLOCK_NIXSYS
+          expandingSpacer
+          { name = SPACER; config.General = { expanding = false; length = RIGHT_FILLER_LENGTH; }; }
+          trayVolumeNetworkBell
+        ];
       }
     ];
   };
