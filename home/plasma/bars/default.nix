@@ -5,12 +5,14 @@
   DOCK_HEIGHT = 44;
   FLOATING_BAR_LENGTH = 1467;
   CLOCK_NIXSYS = "dev.nixsys.clock";
+  LAPTOP_TRAY_SHOWN = [ "org.kde.plasma.battery" "org.kde.plasma.brightness" ];
+  DESKTOP_TRAY_HIDDEN = [ "org.kde.plasma.battery" "org.kde.plasma.brightness" ];
   expandingSpacer = { name = SPACER; config.General.expanding = true; };
   trayVolumeNetworkBell = {
     systemTray = {
       icons.scaleToFit = false;
       items = {
-        shown = [ "org.kde.plasma.volume" "org.kde.plasma.networkmanagement" "org.kde.plasma.notifications" ];
+        shown = [ "org.kde.plasma.volume" "org.kde.plasma.networkmanagement" "org.kde.plasma.notifications" ] ++ lib.optionals laptop LAPTOP_TRAY_SHOWN;
         hidden = [
           "org.kde.plasma.devicenotifier"
           "org.kde.kdeconnect"
@@ -18,14 +20,12 @@
           "org.kde.plasma.keyboardlayout"
           "org.kde.plasma.weather"
           "org.kde.plasma.bluetooth"
-          "org.kde.plasma.battery"
-          "org.kde.plasma.brightness"
           "org.kde.plasma.mediacontroller"
           "org.kde.plasma.clipboard"
           "org.kde.plasma.keyboardindicator"
           "org.kde.plasma.manage-inputmethod"
           "org.kde.plasma.cameraindicator"
-        ];
+        ] ++ lib.optionals (!laptop) DESKTOP_TRAY_HIDDEN;
       };
     };
   };
@@ -55,8 +55,6 @@
     "org.kde.plasma.keyboardlayout"
     "org.kde.plasma.weather"
   ];
-  LAPTOP_TRAY_SHOWN = [ "org.kde.plasma.battery" "org.kde.plasma.brightness" ];
-  DESKTOP_TRAY_HIDDEN = [ "org.kde.plasma.battery" "org.kde.plasma.brightness" ];
   COMMON_TRAY_HIDDEN = [
     "org.kde.plasma.bluetooth"
     "org.kde.plasma.mediacontroller"
