@@ -4,8 +4,6 @@
   FLOATING_BAR_HEIGHT = 40;
   DOCK_HEIGHT = 44;
   FLOATING_BAR_LENGTH = 1467;
-  RIGHT_FILLER_LENGTH = 180;
-  TASKBAR = "dev.nixsys.taskbar";
   CLOCK_NIXSYS = "dev.nixsys.clock";
   expandingSpacer = { name = SPACER; config.General.expanding = true; };
   trayVolumeNetworkBell = {
@@ -76,6 +74,7 @@
   openWindowIcons = {
     iconTasks = {
       launchers = [ ];
+      appearance.fill = false;
       behavior.showTasks.onlyInCurrentDesktop = false;
     };
   };
@@ -133,11 +132,10 @@
         alignment = "center";
         opacity = "opaque";
         widgets = [
-          TASKBAR
+          openWindowIcons
           expandingSpacer
           CLOCK_NIXSYS
           expandingSpacer
-          { name = SPACER; config.General = { expanding = false; length = RIGHT_FILLER_LENGTH; }; }
           trayVolumeNetworkBell
         ];
       }
