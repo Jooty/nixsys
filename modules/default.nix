@@ -1,4 +1,4 @@
-{ pkgs, lib, inputs, config, ... }: let
+{ pkgs, inputs, ... }: let
   theme = import ../home/theme/package.nix { inherit pkgs inputs; };
 in {
   imports = [ ./fonts.nix ];
@@ -14,7 +14,4 @@ in {
   environment.systemPackages = [ theme ];
   environment.pathsToLink = [ "/share/aurorae" ];
   fonts.packages = [ theme ];
-
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) (import ./unfree.nix);
-  nixpkgs.overlays = [ inputs.claude-desktop.overlays.default ];
 }

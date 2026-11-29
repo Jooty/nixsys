@@ -3,6 +3,7 @@
   STRIP_BAR_HEIGHT = 30;
   FLOATING_BAR_HEIGHT = 34;
   DOCK_HEIGHT = 44;
+  FLOATING_BAR_LENGTH = 1100;
 
   PINNED_APPS = [
     "applications:kitty.desktop"
@@ -100,7 +101,8 @@
         height = FLOATING_BAR_HEIGHT;
         floating = true;
         hiding = "none";
-        lengthMode = "fit";
+        minLength = FLOATING_BAR_LENGTH;
+        maxLength = FLOATING_BAR_LENGTH;
         alignment = "center";
         opacity = "opaque";
         widgets = [ LAUNCHER workspaceSquares openWindowIcons READOUT tray CLOCK ];

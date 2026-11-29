@@ -41,6 +41,7 @@
       modules = [
         home-manager.nixosModules.home-manager
         self.nixosModules.desktop
+        { nixpkgs.pkgs = pkgs; }
         ./mockups
       ];
     };
@@ -55,6 +56,10 @@
     });
     nixosModules.desktop = import ./modules;
     nixosConfigurations = nixpkgs.lib.genAttrs (map (profile: "mockup-${profile}") profiles) (name: mockup (nixpkgs.lib.removePrefix "mockup-" name));
+    checks.${system} = nixpkgs.lib.genAttrs profiles (profile: import ./tests/bar-shot.nix {
+      inherit pkgs inputs homeModules home-manager profile;
+      desktopModule = self.nixosModules.desktop;
+    });
     devShells.${system}.default = pkgs.mkShell {
       name = "nixsys";
       packages = with pkgs; [ nil git alejandra ];

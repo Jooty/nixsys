@@ -29,6 +29,15 @@ in {
     sharedModules = homeModules ++ [ ../hosts/${profile} ];
     users.${USER} = {
       home.stateVersion = "26.05";
+      programs.plasma.configFile = {
+        kwalletrc.Wallet.Enabled = false;
+        kwinrulesrc = {
+          General = { count = 3; rules = "1,2,3"; };
+          "1" = { Description = "mockup kitty"; wmclass = "kitty"; wmclassmatch = 1; position = "120,200"; positionrule = 2; size = "900,520"; sizerule = 2; };
+          "2" = { Description = "mockup firefox"; wmclass = "firefox"; wmclassmatch = 1; position = "560,130"; positionrule = 2; size = "1100,720"; sizerule = 2; };
+          "3" = { Description = "mockup code"; wmclass = "code"; wmclassmatch = 1; position = "300,330"; positionrule = 2; size = "1100,640"; sizerule = 2; };
+        };
+      };
       xdg.configFile =
         autostart "kitty" "kitty"
         // autostart "firefox" "firefox"

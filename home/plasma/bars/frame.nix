@@ -21,7 +21,7 @@
     bottomright = { x = FAR_EDGE; y = FAR_EDGE; w = CORNER_SIZE; h = CORNER_SIZE; sides = [ "bottom" "right" ]; };
   };
 
-  rect = x: y: w: h: fill: opacity: ''<rect x="${toString x}" y="${toString y}" width="${toString w}" height="${toString h}" fill="${fill}"${lib.optionalString (opacity != null) '' fill-opacity="${opacity}"''}/>'';
+  rect = x: y: w: h: fill: opacity: ''<rect x="${toString x}" y="${toString y}" width="${toString w}" height="${toString h}" fill="${fill}"${lib.optionalString (opacity != null) " fill-opacity=\"${opacity}\""}/>'';
 
   edgeRect = cell: side: kind: let
     thickness = if kind == "rule" then RULE_THICKNESS else HAIRLINE_THICKNESS;
