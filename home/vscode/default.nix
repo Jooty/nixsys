@@ -1,10 +1,10 @@
-{ pkgs, lib, ... }: let
+{ config, pkgs, lib, ... }: let
   EXTENSION_IDS = import ./extensions.nix;
   resolve = id: lib.attrByPath (lib.splitString "." id) null pkgs.vscode-extensions;
   packaged = lib.filter (extension: extension != null) (map resolve EXTENSION_IDS);
 in {
   programs.vscode = {
-    enable = true;
+    enable = !config.nixsys.laptop;
     package = pkgs.vscode;
     profiles.default = {
       extensions = packaged;

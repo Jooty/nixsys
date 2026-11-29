@@ -1,5 +1,3 @@
 { config, lib, pkgs, ... }: {
-  home.packages = with pkgs;
-    [ claude-desktop ]
-    ++ lib.optionals (!config.nixsys.laptop) [ discord github-desktop ];
+  home.packages = lib.optionals (!config.nixsys.laptop) [ pkgs.claude-desktop pkgs.discord pkgs.github-desktop ];
 }

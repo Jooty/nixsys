@@ -35,6 +35,7 @@
       ./home
     ];
     profiles = [ "behemoth" "pebble" "tidy" ];
+    users = [ "makima" "gestalt" ];
     mockup = profile: nixpkgs.lib.nixosSystem {
       inherit system;
       specialArgs = { inherit inputs profile homeModules; };
@@ -46,14 +47,17 @@
       ];
     };
   in {
-    homeConfigurations = nixpkgs.lib.genAttrs profiles (profile: home-manager.lib.homeManagerConfiguration {
-      inherit pkgs;
-      modules = homeModules ++ [
-        ./hosts/${profile}
-        { home.username = "makima"; home.homeDirectory = "/home/makima"; home.stateVersion = "26.05"; }
-      ];
-      extraSpecialArgs = { inherit inputs; };
-    });
+    homeConfigurations = nixpkgs.lib.listToAttrs (nixpkgs.lib.concatMap (user: map (profile: {
+      name = "${user}@${profile}";
+      value = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        modules = homeModules ++ [
+          ./hosts/${profile}
+          { home.username = user; home.homeDirectory = "/home/${user}"; home.stateVersion = "26.05"; }
+        ];
+        extraSpecialArgs = { inherit inputs; };
+      };
+    }) profiles) users);
     nixosModules.desktop = import ./modules;
     nixosConfigurations = nixpkgs.lib.genAttrs (map (profile: "mockup-${profile}") profiles) (name: mockup (nixpkgs.lib.removePrefix "mockup-" name));
     checks.${system} = nixpkgs.lib.genAttrs profiles (profile: import ./tests/bar-shot.nix {
