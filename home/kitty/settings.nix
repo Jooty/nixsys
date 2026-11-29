@@ -1,25 +1,26 @@
-let
-  colors = import ../theme/colors.nix {};
-in with colors; ''
-background            #171717
-foreground            #ded9ce
-cursor                #bbbbbb
-selection_background  #453a39
-color0                #000000
-color8                #313131
-color1                #ff605a
-color9                #f58b7f
-color2                #b1e869
-color10               #dcf88f
-color3                #ead89c
-color11               #eee5b2
-color4                #5da9f6
-color12               #a5c7ff
-color5                #e86aff
-color13               #ddaaff
-color6                #82fff6
-color14               #b6fff9
-color7                #ded9ce
-color15               #fefffe
-selection_foreground #171717
-''
+colors: {
+  background = colors.bg;
+  foreground = colors.text;
+  cursor = colors.accent;
+  selection_background = colors.pick;
+  selection_foreground = colors.text;
+  url_color = colors.accent;
+  active_border_color = colors.accent;
+  inactive_border_color = colors.line-strong;
+  color0 = colors.crust;
+  color8 = colors.line-strong;
+  color1 = colors.alert;
+  color9 = colors.rose;
+  color2 = colors.sage;
+  color10 = colors.sage;
+  color3 = colors.accent;
+  color11 = colors.copper;
+  color4 = colors.sky;
+  color12 = colors.sky;
+  color5 = colors.lilac;
+  color13 = colors.lilac;
+  color6 = colors.teal;
+  color14 = colors.teal;
+  color7 = colors.text-soft;
+  color15 = colors.text;
+}

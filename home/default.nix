@@ -1,9 +1,15 @@
-{ pkgs, ... }: {
+{ ... }: {
   imports = [
-
+    ./theme
+    ./apps
+    ./fish
+    ./firefox
+    ./kitty
+    ./programming
+    ./vscode
+    ./plasma
   ];
 
-  home.packages = with pkgs; [
-    # Apps that are globally installed.
-  ];
+  programs.home-manager.enable = true;
+  xdg.enable = true;
 }

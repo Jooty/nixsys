@@ -1,19 +1,15 @@
-let
-  kitty-config = import ./settings.nix;
+{ inputs, ... }: let
+  colors = import ../theme/colors.nix { inherit inputs; };
 in {
   programs.kitty = {
     enable = true;
-    extraConfig = kitty-config;
-    shellIntegration.enableZshIntegration = true;
-    settings = {
+    shellIntegration.enableFishIntegration = true;
+    settings = (import ./settings.nix colors) // {
+      shell = "fish";
       confirm_os_window_close = 0;
       background_opacity = "0.95";
-      cursor_shape = "underline";
-      cursor_underline_thickness = "0.5";
-    };
-    font = {
-      name = "FiraCode";
-      size = 10;
+      font_family = "Fira Code";
+      font_size = 10;
     };
   };
 }

@@ -1,8 +1,2 @@
-{}:
-
-rec {
-  bg = "#282828";
-  fg = "#ebdbb2";
-  accent = "#915836";
-  inactive-accent = "#928374";
-}
+{ inputs }:
+(builtins.fromTOML (builtins.readFile "${inputs.gestalt}/theme/tokens.toml")).color

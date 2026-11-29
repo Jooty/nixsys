@@ -1,30 +1,25 @@
-{pkgs, ...}: 
-
-{
+{pkgs, ...}: {
   fonts = {
-    fonts = with pkgs; [
-      corefonts
+    packages = with pkgs; [
       jost
       jetbrains-mono
-      nerdfonts
+      fira-code
+      nerd-fonts.jetbrains-mono
       noto-fonts
-      noto-fonts-cjk
-      twemoji-color-font
+      noto-fonts-cjk-sans
+      noto-fonts-color-emoji
       font-awesome
-      kochi-substitute
-      ipafont
     ];
 
     fontconfig = {
       enable = true;
       allowBitmaps = true;
       defaultFonts = {
-        monospace = ["JetBrainsMono Nerd Font" "Twitter Color Emoji"];
-        serif = ["Noto Serif" "Twitter Color Emoji"];
-        sansSerif = ["Noto Sans" "Twitter Color Emoji"];
-        emoji = ["Twitter Color Emoji"];
+        monospace = ["JetBrainsMono Nerd Font" "Noto Color Emoji"];
+        serif = ["Noto Serif" "Noto Color Emoji"];
+        sansSerif = ["Noto Sans" "Noto Color Emoji"];
+        emoji = ["Noto Color Emoji"];
       };
-
       hinting.style = "full";
     };
   };

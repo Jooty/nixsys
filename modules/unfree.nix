@@ -1,0 +1,11 @@
+[
+  "vscode"
+  "discord"
+  "claude-desktop"
+  "vscode-extension-ms-dotnettools-csdevkit"
+  "vscode-extension-ms-dotnettools-csharp"
+  "vscode-extension-MS-python-vscode-pylance"
+  "vscode-extension-ms-vscode-remote-remote-ssh"
+  "vscode-extension-ms-vscode-remote-remote-ssh-edit"
+  "vscode-extension-ms-vscode-remote-explorer"
+]
