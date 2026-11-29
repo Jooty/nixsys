@@ -9,12 +9,11 @@ pkgs.testers.runNixOSTest {
   node.specialArgs = { inherit inputs profile homeModules; };
   nodes.machine = {
     imports = [ home-manager.nixosModules.home-manager desktopModule ../mockups ];
-    boot.kernelParams = [ "video=1920x1080" ];
     virtualisation = {
       memorySize = TEST_MEMORY_MEGABYTES;
       cores = TEST_CORES;
       resolution = { x = 1920; y = 1080; };
-      qemu.options = [ "-global VGA.edid=on" "-global VGA.xres=1920" "-global VGA.yres=1080" ];
+      qemu.options = [ "-global virtio-vga.xres=1920" "-global virtio-vga.yres=1080" ];
     };
   };
   testScript = ''
