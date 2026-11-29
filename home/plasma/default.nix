@@ -14,7 +14,7 @@ in {
     enable = true;
 
     workspace = {
-      colorScheme = "CTRLDEVIL";
+      colorScheme = "BreezeDark";
       theme = PLASMA_STYLE;
       iconTheme = "breeze-dark";
       cursor = {
