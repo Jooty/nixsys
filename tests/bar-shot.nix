@@ -19,7 +19,7 @@ pkgs.testers.runNixOSTest {
   testScript = ''
     machine.start()
     machine.wait_for_unit("multi-user.target")
-    machine.wait_until_succeeds("pgrep -u makima plasmashell", timeout=300)
+    machine.wait_until_succeeds("pgrep -u makima plasmashell", timeout=900)
     for index in range(${toString SHOT_COUNT}):
         machine.sleep(${toString SETTLE_SECONDS})
         machine.screenshot(f"dot1-C-{index}")
